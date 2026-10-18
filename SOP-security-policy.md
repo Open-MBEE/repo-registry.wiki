@@ -1,0 +1,45 @@
+# SOP: Vulnerability reporting
+
+> **PROVISIONAL** until the OpenMBEE maintainers approve it. Rendered by `scripts/wiki.py` from the commit named in the sidebar; never edit this wiki by hand: each publish replaces it. From [`data/policies/security-policy.yaml`](https://github.com/Open-MBEE/repo-registry/blob/main/data/policies/security-policy.yaml) ([propose a change](https://github.com/Open-MBEE/repo-registry/edit/main/data/policies/security-policy.yaml "Opens a pull request to data/policies/security-policy.yaml in the repository; this wiki is not edited")). To propose a change, open a pull request to the model file linked on each row ([how](Home#how-to-propose-a-change)).
+
+
+Tools from version 1.0, and the registry, publish a security policy that says how to report a vulnerability and who responds, and turn on GitHub's private vulnerability reporting.
+
+**Applies to:** tool at incubating, tool at graduated, governance at incubating (nothing yet), governance at graduated (the administration of the Open-MBEE GitHub organization and its .github repository (WP5c OD4), and repo-registry once it is accepted as the canonical source). Your repository's type and stage are in [registry.yaml](https://github.com/Open-MBEE/repo-registry/blob/main/registry.yaml); the stages are explained in [lifecycle-stage-map.md](https://github.com/Open-MBEE/repo-registry/blob/main/docs/lifecycle-stage-map.md), and the full table is in [Policies](Policies).
+
+## Set up
+
+1. Add `SECURITY.md` (at the root, in `.github/` or in `docs/`) saying how to report a vulnerability and who responds.
+2. Go to Settings, then Advanced Security, and turn on Private vulnerability reporting.
+3. Say in the policy what reporters can expect, including for automated or AI-assisted reports.
+4. Record the attestation below.
+
+## Automated checks
+
+The registry checks these itself. A check it can't read shows as yellow (can't tell), never as off.
+
+- **security-policy-present**: `GraphQL repository { isSecurityPolicyEnabled } == true` (needs Metadata: read)
+- **private-reporting-on**: `GET /repos/{owner}/{repo}/private-vulnerability-reporting -> enabled == true` (needs Metadata: read)
+
+## Attested checks
+
+- **disclosure-followed**: Reports are answered following the published process, which also says what to expect for automated or AI-assisted reports.
+
+How to attest: add this entry to your repository's `ATTESTATIONS.yaml`, at its root, and renew it for each release
+([attestations-format.md](https://github.com/Open-MBEE/repo-registry/blob/main/docs/attestations-format.md)). An entry counts only if its `release` names the release being checked (or `none` before the first release), and the last change to the file was committed by a code owner of the repository. Point to the file from the README: "Attestations: see `ATTESTATIONS.yaml`."
+
+```yaml
+attestations:
+  - policy: security-policy
+    check: disclosure-followed
+    attested_by: your-github-username
+    date: YYYY-MM-DD
+    release: vX.Y.Z           # the release this is made for, or none if there is no release yet
+```
+
+## Why
+
+- CISA: [CISA-P-SECURITY-MD](Source-cisa#cisa-p-security-md), [CISA-P-VDP-BOD](Source-cisa#cisa-p-vdp-bod), [CISA-P-VDP-AI-REPORTS](Source-cisa#cisa-p-vdp-ai-reports), [CISA-P-SECURITY-CONTACT](Source-cisa#cisa-p-security-contact) (see `data/sources/cisa-practices.yaml`)
+- NIST SP 800-53: [RA-5(11)](Source-nist#ra-511) (see `data/sources/nist-800-53.yaml`)
+- OpenSSF security baseline: [OI-3](Source-openssf#oi-3) (see `data/sources/openssf-security-baseline.yaml`)
+- DoD CIO, Software Development and Open Source Software (2022), Attachment 2: [2.C(4)](Source-dodcio#2c4) (see `data/sources/dod-cio-oss-memo.yaml`)
