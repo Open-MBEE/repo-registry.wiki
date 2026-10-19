@@ -13,7 +13,7 @@ This wiki summarizes the registry's model for the maintainers' review: what kind
 
 ## What we ask of you
 
-Read the pack, and either agree or propose a change. The OpenMBEE maintainers approve, in turn: the taxonomy ([Taxonomy](Taxonomy)), the policies ([Policies](Policies) and their SOPs), the pilot (marked on [Repositories](Repositories)), each pilot repository's kind, and the named maintainers. Until then everything here is PROVISIONAL.
+Read the pack, and either agree or propose a change. First, the co-founders choose OpenMBEE's first owners and maintainers, because that group governs everything else; until then the named maintainers are a placeholder ([maintainer-policy.md](https://github.com/Open-MBEE/repo-registry/blob/main/docs/maintainer-policy.md)). Then the maintainers approve, in turn: the taxonomy ([Taxonomy](Taxonomy)), the policies ([Policies](Policies) and their SOPs), the pilot (marked on [Repositories](Repositories)), and each pilot repository's kind. Until then everything here is PROVISIONAL and demonstrative: drawn from real data, but not a decision.
 
 ## How the model fits together
 
